@@ -4,10 +4,11 @@ package bus
 import (
 	"encoding/json"
 	"fmt"
-	"microservice/common"
 	"net"
 	"sync"
 	"time"
+
+	"github.com/ruraomsk/microservice/common"
 )
 
 type Bus struct {
@@ -29,7 +30,7 @@ func NewBus(address, serviceName string) *Bus {
 }
 
 func (b *Bus) Connect() error {
-	var err error
+	// var err error
 	maxRetries := 5
 
 	for i := 0; i < maxRetries; i++ {
